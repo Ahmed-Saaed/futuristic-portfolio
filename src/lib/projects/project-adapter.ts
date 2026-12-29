@@ -118,6 +118,10 @@ export function adaptProjectRecord(
         record.caseStudyDetails?.outcome || DEFAULT_CASE_STUDY_DETAILS.outcome,
       confidentialityNote: record.caseStudyDetails?.confidentialityNote,
     },
+    screenshots: Array.isArray(record.screenshots)
+      ? record.screenshots.filter((image) => Boolean(image?.url))
+      : [],
+    demoVideoUrl: record.demoVideoUrl?.trim() || null,
   };
 }
 

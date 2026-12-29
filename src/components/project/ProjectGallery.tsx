@@ -16,8 +16,16 @@ import type { ProjectFilterCategory, ProjectItem } from '@/types/project';
 
 const ITEMS_PER_PAGE = 3;
 
-export function ProjectGallery() {
-  const allProjects = useMemo(() => getAllProjects(), []);
+export interface ProjectGalleryProps {
+  /** Projects loaded from the CMS; falls back to the local archive when absent. */
+  projects?: ProjectItem[];
+}
+
+export function ProjectGallery({ projects }: ProjectGalleryProps = {}) {
+  const allProjects = useMemo(
+    () => projects ?? getAllProjects(),
+    [projects]
+  );
   const [activeFilter, setActiveFilter] =
     useState<ProjectFilterCategory>('all');
   const [currentPage, setCurrentPage] = useState<number>(0);

@@ -17,6 +17,13 @@ export interface ProjectCaseStudyDetails {
   confidentialityNote?: string;
 }
 
+export interface ProjectImage {
+  url: string;
+  description: string;
+  width: number;
+  height: number;
+}
+
 export interface RawProjectRecord {
   id: string;
   slug: string;
@@ -32,6 +39,8 @@ export interface RawProjectRecord {
   repositoryUrl: string | null;
   status?: string;
   caseStudyDetails?: Partial<ProjectCaseStudyDetails>;
+  screenshots?: ProjectImage[];
+  demoVideoUrl?: string | null;
 }
 
 export interface ProjectItem {
@@ -50,6 +59,8 @@ export interface ProjectItem {
   repositoryUrl: string | null;
   status: ProjectStatus;
   caseStudyDetails: ProjectCaseStudyDetails;
+  screenshots: ProjectImage[];
+  demoVideoUrl: string | null;
 }
 
 export interface ProjectFilterOption {

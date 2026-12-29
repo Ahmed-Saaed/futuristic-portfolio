@@ -10,6 +10,7 @@ import {
   createSectionEntranceTimeline,
 } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import type { ProjectItem } from '@/types/project';
 
 export const WORK_SECTION_CONTENT = {
   sectionIndex: '04',
@@ -22,7 +23,11 @@ export const WORK_SECTION_CONTENT = {
   supportingText: 'A glimpse into projects where ideas meet engineering.',
 } as const;
 
-export function WorkSection() {
+export interface WorkSectionProps {
+  projects?: ProjectItem[];
+}
+
+export function WorkSection({ projects }: WorkSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgImageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -149,7 +154,7 @@ export function WorkSection() {
         </div>
 
         {/* Lower Gallery Stage: Horizontal Filter Bar + 3 Equal Project Cards + Pagination */}
-        <ProjectGallery />
+        <ProjectGallery projects={projects} />
       </Container>
     </section>
   );
