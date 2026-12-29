@@ -135,6 +135,7 @@ function mapEntry(
 ): RawProjectRecord {
   const fields = entry.fields;
   const cover = resolveAsset(fields.coverImage, assets);
+  const coverImage = cover?.fields.file?.details?.image;
   const screenshots = resolveAssets(fields.gallery, assets)
     .map(toProjectImage)
     .filter((image): image is ProjectImage => image !== null);
@@ -148,6 +149,8 @@ function mapEntry(
     categoryLabel: asString(fields.categoryLabel),
     description: asString(fields.summary) ?? '',
     thumbnail: assetUrl(cover) ?? '',
+    thumbnailWidth: coverImage?.width,
+    thumbnailHeight: coverImage?.height,
     technologies: asStringList(fields.stack),
     liveUrl: asString(fields.liveUrl) ?? null,
     repositoryUrl: asString(fields.repositoryUrl) ?? null,
