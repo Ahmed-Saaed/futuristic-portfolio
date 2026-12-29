@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -361,6 +362,80 @@ function ProjectVisualMockup({ variant }: { variant: ProjectMockupVariant }) {
   }
 }
 
+
+/**
+ * Card visual: the CMS cover image when the entry has one, otherwise the
+ * designed mockup artwork. A portrait cover is framed as a phone screen, a
+ * landscape cover as a browser window, so screenshots keep their proportions
+ * instead of being cropped into the card.
+ */
+function ProjectCoverVisual({ project }: { project: ProjectItem }) {
+  if (!project.thumbnail) {
+    return <ProjectVisualMockup variant={project.mockupVariant} />;
+  }
+
+  const isCyan = project.accent === 'cyan';
+  const width = project.thumbnailWidth ?? 0;
+  const height = project.thumbnailHeight ?? 0;
+  const isPortrait = height > width;
+
+  return (
+    <div className="relative flex h-full w-full items-center justify-center px-5 pt-10 pb-2">
+      <div
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-x-10 top-9 bottom-4 rounded-full blur-2xl',
+          isCyan ? 'bg-cyan/20' : 'bg-gold/20'
+        )}
+      />
+
+      {isPortrait ? (
+        <div
+          className={cn(
+            'relative z-10 h-[164px] overflow-hidden rounded-[14px] border-2 bg-obsidian shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-[1.04]',
+            isCyan ? 'border-cyan/60' : 'border-gold/60'
+          )}
+        >
+          <Image
+            src={project.thumbnail}
+            alt={`${project.title} cover`}
+            width={width || 780}
+            height={height || 1688}
+            sizes="220px"
+            className="h-full w-auto object-cover"
+          />
+        </div>
+      ) : (
+        <div
+          className={cn(
+            'relative z-10 w-[88%] overflow-hidden rounded-lg border bg-[#0B0F14] shadow-[0_18px_36px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-[1.03]',
+            isCyan ? 'border-cyan/45' : 'border-gold/45'
+          )}
+        >
+          <div className="flex items-center gap-1.5 border-b border-white/[0.07] px-2.5 py-1.5">
+            <span
+              className={cn(
+                'h-1.5 w-1.5 rounded-full',
+                isCyan ? 'bg-cyan/80' : 'bg-gold-highlight/80'
+              )}
+            />
+            <span className="h-1 w-10 rounded-full bg-white/15" />
+            <span className="ml-auto h-1 w-4 rounded-full bg-white/10" />
+          </div>
+          <Image
+            src={project.thumbnail}
+            alt={`${project.title} cover`}
+            width={width || 1440}
+            height={height || 900}
+            sizes="360px"
+            className="h-[118px] w-full object-cover object-top"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export interface ProjectCardProps {
   project: ProjectItem;
   onOpenPreview: (project: ProjectItem) => void;
@@ -450,7 +525,7 @@ export function ProjectCard({ project, onOpenPreview }: ProjectCardProps) {
           aria-label={`Preview ${project.title}`}
           className="block h-full w-full text-left focus-visible:outline-none"
         >
-          <ProjectVisualMockup variant={project.mockupVariant} />
+          <ProjectCoverVisual project={project} />
         </button>
 
         {/* Horizontal luminous divider line under mockup */}

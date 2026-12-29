@@ -32,6 +32,8 @@ export interface RawProjectRecord {
   categoryLabel?: string;
   description: string;
   thumbnail: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
   mockupVariant?: string;
   technologies: string[];
   caseStudy?: string;
@@ -52,6 +54,8 @@ export interface ProjectItem {
   accent: 'gold' | 'cyan';
   description: string;
   thumbnail: string;
+  thumbnailWidth: number | null;
+  thumbnailHeight: number | null;
   mockupVariant: ProjectMockupVariant;
   technologies: string[];
   caseStudyUrl: string;

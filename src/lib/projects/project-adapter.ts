@@ -85,6 +85,8 @@ export function adaptProjectRecord(
     accent: isMobile ? 'cyan' : 'gold',
     description: record.description,
     thumbnail: record.thumbnail,
+    thumbnailWidth: record.thumbnailWidth ?? null,
+    thumbnailHeight: record.thumbnailHeight ?? null,
     mockupVariant: normalizeMockupVariant(
       record.mockupVariant,
       category,
