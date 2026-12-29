@@ -1,5 +1,6 @@
 import rawProjectsData from '@/data/projects.json';
 import { adaptProjectList } from '@/lib/projects/project-adapter';
+import { fetchContentfulProjects } from '@/lib/projects/contentful';
 import type {
   ProjectFilterCategory,
   ProjectFilterOption,
@@ -8,8 +9,8 @@ import type {
 } from '@/types/project';
 
 /**
- * Abstract repository interface so replacing local JSON with Sanity, Strapi,
- * Contentful, or a REST/GraphQL endpoint later requires zero changes to UI components.
+ * Abstract repository interface so the content source (local JSON today,
+ * Contentful now) can change without touching UI components.
  */
 export interface ProjectRepository {
   getAllProjects(): ProjectItem[];
@@ -66,4 +67,30 @@ export function getProjectsByCategory(
 
 export function getProjectBySlug(slug: string): ProjectItem | null {
   return projectRepository.getProjectBySlug(slug);
+}
+
+/**
+ * Loads the project archive from the configured CMS (Contentful) and falls back
+ * to the local records when the CMS is not configured or unreachable, so the
+ * site keeps rendering while content is being edited.
+ */
+export async function loadProjects(): Promise<ProjectItem[]> {
+  const cmsRecords = await fetchContentfulProjects();
+
+  if (cmsRecords && cmsRecords.length > 0) {
+    return adaptProjectList(cmsRecords);
+  }
+
+  return getAllProjects();
+}
+
+export async function loadProjectBySlug(
+  slug: string
+): Promise<ProjectItem | null> {
+  const projects = await loadProjects();
+
+  return (
+    projects.find((project) => project.slug === slug || project.id === slug) ??
+    null
+  );
 }

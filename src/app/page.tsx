@@ -7,8 +7,13 @@ import { CapabilitiesSection } from '@/components/sections/CapabilitiesSection';
 import { WorkSection } from '@/components/sections/WorkSection';
 import { EngineeringSection } from '@/components/sections/EngineeringSection';
 import { ContactSection } from '@/components/sections/ContactSection';
+import { loadProjects } from '@/lib/projects/project-service';
 
-export default function HomePage() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const projects = await loadProjects();
+
   return (
     <>
       <LoaderSection />
@@ -17,7 +22,7 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <CapabilitiesSection />
-        <WorkSection />
+        <WorkSection projects={projects} />
         <EngineeringSection />
         <ContactSection />
       </main>

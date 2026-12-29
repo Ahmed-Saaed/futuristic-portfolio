@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, ExternalLink, GitBranch, Layers } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
@@ -135,6 +136,31 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           </div>
         </header>
 
+
+        {/* Product demo, only rendered when the CMS entry carries a video */}
+        {project.demoVideoUrl && (
+          <section aria-labelledby="cs-demo" className="mt-12">
+            <h2
+              id="cs-demo"
+              className="font-display text-xs font-medium uppercase tracking-[0.22em] text-gold-highlight"
+            >
+              // Product Demo
+            </h2>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D1014]/90">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={project.screenshots[0]?.url}
+                className="mx-auto max-h-[70vh] w-full bg-obsidian object-contain"
+              >
+                <source src={project.demoVideoUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </section>
+        )}
+
         {/* Case Study Sections */}
         <div className="mt-12 space-y-12">
           {/* 1. Overview */}
@@ -253,6 +279,40 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
               </p>
             </section>
           </div>
+
+          {/* Product screens from the CMS gallery */}
+          {project.screenshots.length > 0 && (
+            <section aria-labelledby="cs-screens">
+              <h2
+                id="cs-screens"
+                className="font-display text-xs font-medium uppercase tracking-[0.22em] text-gold-highlight"
+              >
+                // Product Screens
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {project.screenshots.map((image) => (
+                  <figure
+                    key={image.url}
+                    className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D1014]/85"
+                  >
+                    <Image
+                      src={image.url}
+                      alt={image.description || `${project.title} screen`}
+                      width={image.width}
+                      height={image.height}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="h-auto w-full"
+                    />
+                    {image.description && (
+                      <figcaption className="border-t border-white/[0.06] px-4 py-3 font-sans text-xs text-mutedGrey">
+                        {image.description}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </Container>
     </article>

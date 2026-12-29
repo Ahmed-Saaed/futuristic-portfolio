@@ -1,0 +1,85 @@
+{
+  "title": "MarketOS",
+  "slug": "marketos",
+  "summary": "Mobile-first retail management for independent shops: point of sale, inventory and a live dashboard in one React Native app.",
+  "category": "react-native",
+  "categoryLabel": "Mobile Application",
+  "status": "published",
+  "stack": [
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "RTK Query",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Prisma",
+    "SQLite"
+  ],
+  "role": "Solo engineer — product design, architecture, implementation and testing",
+  "overview": "MarketOS is a retail management app for small independent shops, built around the counter rather than the back office. The owner opens the app, picks the store, and sees today's money: net sales, order count and gross profit. From the same screen they ring up a sale, take cash or card, print a receipt, and look up stock without leaving the till. It is built in React Native with Expo so the same codebase runs on the phones a shop actually owns, with an API and PostgreSQL database behind it.",
+  "problem": "A small shop runs on a spreadsheet, a notebook, or a POS that only works while the internet does. When the connection drops the till stops, and stock counts drift away from reality because every sale, refund and restock is a manual correction. Owners end up with numbers they do not trust and no record of who changed what.",
+  "solution": "A mobile app with a real backend: PostgreSQL with Prisma migrations, money held as integer minor units, and an inventory ledger that records every movement instead of overwriting a stock column. Sales, refunds and restocks are transactions with an audit trail. The device keeps its own SQLite copy of the catalogue and a queue of offline sales, so the till keeps working when the connection does not, and syncs with an explicit rule for what happens when a queued sale and current stock disagree.",
+  "decisions": [
+    "Money stored as integer minor units end to end, so VAT, totals and change never drift through floating point",
+    "Inventory modelled as a ledger of movements rather than a mutable stock number, so every unit is traceable to a sale, refund or restock",
+    "Tenant and store boundaries enforced in the database, not only in the API layer, so a bug in one route cannot leak another shop's data",
+    "An explicit conflict rule between a queued offline sale and current stock, instead of silently letting the queue overwrite the server",
+    "Versioned SQLite migrations driven by PRAGMA user_version and applied in one transaction on app start, so a device upgrade cannot half-migrate",
+    "Refunds modelled as their own transaction with a mandatory audit reason and a restock or damaged choice, not a negative sale"
+  ],
+  "challenges": [
+    "Keeping the till usable with no connection while stock stays correct once the queue syncs",
+    "Modelling bilingual product names and full right-to-left layout without duplicating every screen",
+    "Bounding partial refunds so a refund can never exceed what was actually paid on that sale",
+    "Separating what the web build can demonstrate from what needs a real device, since the SQLite offline layer is native only"
+  ],
+  "outcome": "Verified end to end against the real API and database: 137 API tests and 73 mobile tests pass, and a sale runs from the POS grid through cart and cash payment to a printed receipt (SO-000011, 899.00 plus 125.86 VAT, 1024.86 EGP total). The Arabic interface was checked as a mirrored RTL layout, not flipped text. The offline sync queue is deliberately not shown on web: the SQLite layer is native, so that flow needs an Android build.",
+  "confidentialityNote": "Source is private. Screenshots and video come from a local run with seeded demo data; no client data is shown.",
+  "order": 1,
+  "featured": true,
+  "media": [
+    {
+      "key": "cover",
+      "fileName": "marketos-receipt.png",
+      "contentType": "image/png",
+      "title": "MarketOS receipt",
+      "description": "Sales detail screen: payment successful, order SO-000011, 1024.86 EGP total with subtotal and VAT"
+    },
+    {
+      "key": "demo",
+      "fileName": "marketos-demo.mp4",
+      "contentType": "video/mp4",
+      "title": "MarketOS demo walkthrough",
+      "description": "36 second walkthrough: sign in, store picker, dashboard, Arabic RTL, POS, cart, payment and receipt"
+    },
+    {
+      "key": "gallery",
+      "fileName": "marketos-dashboard.png",
+      "contentType": "image/png",
+      "title": "MarketOS dashboard",
+      "description": "Dashboard with net sales, total orders and gross profit for the month, sales overview chart and top products"
+    },
+    {
+      "key": "gallery",
+      "fileName": "marketos-dashboard-arabic.png",
+      "contentType": "image/png",
+      "title": "MarketOS dashboard in Arabic",
+      "description": "The same dashboard in Arabic, fully mirrored right-to-left with the numbers intact"
+    },
+    {
+      "key": "gallery",
+      "fileName": "marketos-inventory.png",
+      "contentType": "image/png",
+      "title": "MarketOS inventory list",
+      "description": "Inventory list with SKU, stock level and price per product, and in stock, low stock and out of stock badges"
+    },
+    {
+      "key": "gallery",
+      "fileName": "marketos-sync-queue.png",
+      "contentType": "image/png",
+      "title": "MarketOS sync queue",
+      "description": "Sync queue screen explaining that the native SQLite offline queue runs on Android and iOS development builds"
+    }
+  ]
+}

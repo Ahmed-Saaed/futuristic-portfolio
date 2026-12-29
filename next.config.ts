@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 95],
+    // Contentful serves every image and video asset from ctfassets.net
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.ctfassets.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'videos.ctfassets.net',
+      },
+    ],
   },
 };
 
