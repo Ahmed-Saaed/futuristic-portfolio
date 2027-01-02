@@ -13,7 +13,7 @@ export function Footer() {
     >
       <Container>
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
-          {/* Left: AS Monogram + AHMED SA'ED + Short Brand Statement */}
+          {/* Left: AS Monogram + AHMED SAAED + Short Brand Statement */}
           <div className="space-y-3">
             <a
               href="#home"

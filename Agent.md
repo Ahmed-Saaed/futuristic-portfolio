@@ -1,9 +1,9 @@
-# AHMED SA’ED — Portfolio Website
+# AHMED SAAED — Portfolio Website
 ## Master Design & Implementation Brief
 
 You are a senior creative frontend engineer, software architect, and digital experience designer.
 
-Your task is to design and implement a premium, production-quality personal portfolio for **AHMED SA’ED**, a React Native Developer and Full-Stack Engineer.
+Your task is to design and implement a premium, production-quality personal portfolio for **AHMED SAAED**, a React Native Developer and Full-Stack Engineer.
 
 This portfolio has two equally important business objectives:
 
@@ -16,7 +16,7 @@ The result must feel like a carefully art-directed digital experience, not a tem
 
 # 1. Brand identity
 
-**Brand:** AHMED SA’ED  
+**Brand:** AHMED SAAED  
 **Logo:** Custom AS monogram  
 **Primary positioning:** Engineering ideas into experiences.  
 **Hero headline:**
@@ -103,7 +103,7 @@ Keep the original uploaded photograph available as the source asset. Do not assu
 Create a premium navigation system featuring:
 
 - AS monogram in champagne gold.
-- AHMED SA’ED wordmark.
+- AHMED SAAED wordmark.
 - Home
 - About
 - Work
@@ -497,7 +497,7 @@ If backend email delivery is not configured, make the form explicitly show that 
 
 Include:
 - AS monogram.
-- AHMED SA’ED.
+- AHMED SAAED.
 - Short brand statement.
 - Navigation links.
 - Social links.

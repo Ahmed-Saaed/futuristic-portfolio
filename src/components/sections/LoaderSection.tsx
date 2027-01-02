@@ -104,7 +104,7 @@ export function LoaderSection({ onComplete }: LoaderSectionProps) {
       ref={overlayRef}
       role="status"
       aria-live="polite"
-      aria-label="Loading Ahmed Sa'ed Portfolio"
+      aria-label="Loading Ahmed Saaed Portfolio"
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian px-6"
     >
       <div

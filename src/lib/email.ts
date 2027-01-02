@@ -39,7 +39,7 @@ export async function sendContactInquiryEmail(
   const resend = new Resend(apiKey);
   const fromAddress =
     process.env.RESEND_FROM_EMAIL?.trim() ||
-    "Ahmed Sa'ed Portfolio <onboarding@resend.dev>";
+    "Ahmed Saaed Portfolio <onboarding@resend.dev>";
 
   const isHireMode = data.mode === 'hire';
   const safeName = escapeHtml(data.name);
@@ -55,8 +55,8 @@ export async function sendContactInquiryEmail(
     : `[Project Inquiry] ${data.inquiryType || 'Project'} — from ${data.name}`;
 
   const badgeLabel = isHireMode
-    ? 'AHMED SA’ED // ENGINEERING ROLE INQUIRY'
-    : 'AHMED SA’ED // PRODUCT & FREELANCE INQUIRY';
+    ? 'AHMED SAAED // ENGINEERING ROLE INQUIRY'
+    : 'AHMED SAAED // PRODUCT & FREELANCE INQUIRY';
 
   const accentHex = isHireMode ? '#E5BE78' : '#00D5E8';
 
@@ -137,8 +137,8 @@ export async function sendContactInquiryEmail(
       sent: true,
       code: 'SENT',
       message: isHireMode
-        ? 'Thank you — your engineering role inquiry has been delivered directly to Ahmed Sa’ed.'
-        : 'Thank you — your project inquiry has been delivered directly to Ahmed Sa’ed.',
+        ? 'Thank you — your engineering role inquiry has been delivered directly to Ahmed Saaed.'
+        : 'Thank you — your project inquiry has been delivered directly to Ahmed Saaed.',
     };
   } catch (err) {
     const errorMessage =
