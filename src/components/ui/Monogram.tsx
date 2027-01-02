@@ -43,7 +43,7 @@ export function Monogram({
         className
       )}
       role="img"
-      aria-label="AS Monogram — Ahmed Sa'ed"
+      aria-label="AS Monogram — Ahmed Saaed"
     >
       <defs>
         <linearGradient id={goldGradId} x1="6" y1="6" x2="60" y2="58" gradientUnits="userSpaceOnUse">

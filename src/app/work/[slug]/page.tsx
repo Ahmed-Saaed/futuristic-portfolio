@@ -25,12 +25,12 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found — AHMED SA'ED",
+      title: "Project Not Found — AHMED SAAED",
     };
   }
 
   return {
-    title: `${project.title} (${project.categoryLabel}) — Case Study | AHMED SA'ED`,
+    title: `${project.title} (${project.categoryLabel}) — Case Study | AHMED SAAED`,
     description: project.description,
   };
 }

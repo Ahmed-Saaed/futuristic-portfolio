@@ -1,7 +1,7 @@
 import type { HeroContent, NavItem, SocialLinkItem } from '@/types/common';
 
 export const BRAND_CONFIG = {
-  name: "AHMED SA'ED",
+  name: "AHMED SAAED",
   monogram: 'AS',
   tagline: 'ENGINEERING IDEAS INTO EXPERIENCES.',
 } as const;
@@ -24,19 +24,19 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     id: 'github',
     label: 'GitHub',
     href: 'https://github.com/Ahmed-Saaed',
-    ariaLabel: "Ahmed Sa'ed on GitHub",
+    ariaLabel: "Ahmed Saaed on GitHub",
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/ahmed-saaed',
-    ariaLabel: "Ahmed Sa'ed on LinkedIn",
+    ariaLabel: "Ahmed Saaed on LinkedIn",
   },
   {
     id: 'email',
     label: 'Email',
     href: 'mailto:ahmed.saaed.abdelgel@gmail.com',
-    ariaLabel: "Email Ahmed Sa'ed at ahmed.saaed.abdelgel@gmail.com",
+    ariaLabel: "Email Ahmed Saaed at ahmed.saaed.abdelgel@gmail.com",
   },
 ];
 
@@ -67,7 +67,7 @@ export const HERO_CONTENT: HeroContent = {
   portrait: {
     src: '/images/ahmed-hero-portrait.jpg',
     fallbackSrc: '/images/ahmed-source-portrait.jpg',
-    alt: "Ahmed Sa'ed — React Native Developer and Full-Stack Engineer",
+    alt: "Ahmed Saaed — React Native Developer and Full-Stack Engineer",
   },
 };
 

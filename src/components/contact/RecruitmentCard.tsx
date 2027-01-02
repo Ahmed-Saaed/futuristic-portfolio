@@ -145,7 +145,7 @@ export function RecruitmentCard({
           </div>
 
           <a
-            href={`mailto:${email}?subject=Engineering%20Opportunity%20%E2%80%94%20Ahmed%20Sa'ed`}
+            href={`mailto:${email}?subject=Engineering%20Opportunity%20%E2%80%94%20Ahmed%20Saaed`}
             className="group/mail inline-flex items-center gap-2 font-display text-sm sm:text-base font-medium text-warmWhite break-all transition-colors duration-200 hover:text-gold-highlight"
           >
             <span>{email}</span>

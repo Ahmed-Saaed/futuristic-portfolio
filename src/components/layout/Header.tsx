@@ -89,12 +89,12 @@ export function Header() {
       )}
     >
       <Container className="flex items-center justify-between gap-4">
-        {/* Left: AS Monogram + AHMED SA'ED Wordmark */}
+        {/* Left: AS Monogram + AHMED SAAED Wordmark */}
         <a
           href={isWorkRoute ? '/#home' : '#home'}
           onClick={() => handleNavSelect('home')}
           className="group inline-flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-highlight focus-visible:ring-offset-4 focus-visible:ring-offset-obsidian rounded-md"
-          aria-label="Ahmed Sa'ed — Home"
+          aria-label="Ahmed Saaed — Home"
         >
           <Monogram
             size="md"
