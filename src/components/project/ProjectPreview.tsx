@@ -27,8 +27,15 @@ export function ProjectPreview({ project, onClose }: ProjectPreviewProps) {
       }
     };
 
+    // Keep the page behind the dialog from scrolling while it is open.
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousBodyOverflow;
+    };
   }, [project, onClose]);
 
   if (!project) {
@@ -42,7 +49,7 @@ export function ProjectPreview({ project, onClose }: ProjectPreviewProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-preview-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
     >
       {/* Backdrop */}
       <div
@@ -51,6 +58,19 @@ export function ProjectPreview({ project, onClose }: ProjectPreviewProps) {
         className="fixed inset-0 bg-obsidian/85 backdrop-blur-xl transition-opacity"
       />
 
+      {/*
+        Scroll track: grows with the panel so a tall panel (always the case on a
+        phone) scrolls inside the dialog instead of being clipped above and below
+        the viewport, and still centers when it fits.
+      */}
+      <div
+        className="relative flex min-h-full items-center justify-center p-4 sm:p-6"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            onClose();
+          }
+        }}
+      >
       {/* Modal Surface */}
       <div
         className={cn(
@@ -197,6 +217,7 @@ export function ProjectPreview({ project, onClose }: ProjectPreviewProps) {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
+      </div>
       </div>
     </div>
   );
