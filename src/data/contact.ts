@@ -23,7 +23,7 @@ export const CONTACT_SECTION_CONTENT = {
         'Open to international, remote, and high-impact React Native or Full-Stack engineering roles.',
       availabilityLabel: 'Available for remote & international roles',
       cvHref: '/cv/Ahmed-Saeed-CV.pdf',
-      cvDownloadName: 'Ahmed-Saeed-CV.pdf',
+      cvDownloadName: 'Ahmed-Saaed-CV.pdf',
       cvLabel: 'Download CV',
       cvTitle: 'Curriculum Vitae (PDF)',
       cvDescription:

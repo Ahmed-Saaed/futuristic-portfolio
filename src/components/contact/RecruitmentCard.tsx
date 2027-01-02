@@ -104,7 +104,7 @@ export function RecruitmentCard({
             <a
               href={hirePath.cvHref}
               download={hirePath.cvDownloadName}
-              aria-label="Download Ahmed Saeed CV PDF"
+              aria-label="Download Ahmed Saaed CV PDF"
               className="group/cv inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#F5DDA4]/55 bg-gradient-to-r from-[#E8C57B] via-[#D8B268] to-[#C49E50] px-5 py-3 font-sans text-xs sm:text-sm font-medium text-obsidian shadow-[0_0_20px_-6px_rgba(229,190,120,0.45)] transition-all duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-highlight"
             >
               <span>{hirePath.cvLabel}</span>
