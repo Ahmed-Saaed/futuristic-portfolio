@@ -27,7 +27,7 @@ export const CONTACT_SECTION_CONTENT = {
       cvLabel: 'Download CV',
       cvTitle: 'Curriculum Vitae (PDF)',
       cvDescription:
-        'Mid-Level Software Engineer · React Native & React.js Developer (3 years experience across fintech & insurtech).',
+        'React Native Engineer · React.js, Node.js · RAG and agentic projects (personal).',
       formHeading: 'Discuss an Engineering Role',
       formDescription:
         'Share the role details, team context, or hiring timeline and I will respond promptly.',
