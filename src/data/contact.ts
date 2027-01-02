@@ -10,7 +10,7 @@ export const CONTACT_SECTION_CONTENT = {
   fullHeadline: 'Have an idea worth building?',
   supportingText:
     'Whether you are hiring for an engineering role or planning a new digital product, choose a path below to start a conversation.',
-  email: 'ahmed.saaed.abdelgel@gmail.com',
+  email: 'ahmed.saaed.abdelglel@gmail.com',
   paths: {
     hire: {
       id: 'hire' as const,

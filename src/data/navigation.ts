@@ -35,8 +35,8 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'email',
     label: 'Email',
-    href: 'mailto:ahmed.saaed.abdelgel@gmail.com',
-    ariaLabel: "Email Ahmed Saaed at ahmed.saaed.abdelgel@gmail.com",
+    href: 'mailto:ahmed.saaed.abdelglel@gmail.com',
+    ariaLabel: "Email Ahmed Saaed at ahmed.saaed.abdelglel@gmail.com",
   },
 ];
 

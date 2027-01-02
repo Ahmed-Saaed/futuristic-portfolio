@@ -113,7 +113,7 @@ export async function POST(request: Request) {
       success: false,
       code: 'DELIVERY_ERROR',
       message:
-        'Unable to process your request right now. Please email ahmed.saaed.abdelgel@gmail.com directly.',
+        'Unable to process your request right now. Please email ahmed.saaed.abdelglel@gmail.com directly.',
       recipientEmail: CONTACT_RECIPIENT_EMAIL,
     };
     return NextResponse.json(response, { status: 500 });

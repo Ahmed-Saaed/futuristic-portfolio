@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 import type { ContactFormInput } from '@/lib/validation';
 
-export const CONTACT_RECIPIENT_EMAIL = 'ahmed.saaed.abdelgel@gmail.com';
+export const CONTACT_RECIPIENT_EMAIL = 'ahmed.saaed.abdelglel@gmail.com';
 
 export interface SendContactEmailResult {
   sent: boolean;
@@ -19,7 +19,7 @@ function escapeHtml(unsafe: string): string {
 }
 
 /**
- * Sends a structured inquiry email via Resend to `ahmed.saaed.abdelgel@gmail.com`.
+ * Sends a structured inquiry email via Resend to `ahmed.saaed.abdelglel@gmail.com`.
  * Supports both 'hire' (Recruitment & Engineering Opportunities) and 'work' (Freelance & Product Inquiries).
  */
 export async function sendContactInquiryEmail(
@@ -32,7 +32,7 @@ export async function sendContactInquiryEmail(
       sent: false,
       code: 'CONFIG_NEEDED',
       message:
-        'Resend email delivery is not configured yet (RESEND_API_KEY is missing in environment variables). You can send your inquiry directly to ahmed.saaed.abdelgel@gmail.com below.',
+        'Resend email delivery is not configured yet (RESEND_API_KEY is missing in environment variables). You can send your inquiry directly to ahmed.saaed.abdelglel@gmail.com below.',
     };
   }
 
@@ -129,7 +129,7 @@ export async function sendContactInquiryEmail(
         code: 'DELIVERY_ERROR',
         message:
           error.message ||
-          'Resend could not deliver the message. You can send your inquiry directly to ahmed.saaed.abdelgel@gmail.com.',
+          'Resend could not deliver the message. You can send your inquiry directly to ahmed.saaed.abdelglel@gmail.com.',
       };
     }
 
@@ -146,7 +146,7 @@ export async function sendContactInquiryEmail(
     return {
       sent: false,
       code: 'DELIVERY_ERROR',
-      message: `${errorMessage} You can also reach out directly at ahmed.saaed.abdelgel@gmail.com.`,
+      message: `${errorMessage} You can also reach out directly at ahmed.saaed.abdelglel@gmail.com.`,
     };
   }
 }
